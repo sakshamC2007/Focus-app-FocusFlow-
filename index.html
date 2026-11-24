@@ -1,791 +1,317 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="w-full h-full">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FocusFlow — Calm Focus &amp; Metamorphosis Sanctuary</title>
+  <title>FocusFlow | Botanical Study & Productivity</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .font-serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+    /* Custom scrollbar for full-screen panels */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #a7c4b5;
+      border-radius: 9999px;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col selection:bg-emerald-200 selection:text-emerald-950">
 
-  <!-- TOP MINIMAL SANCTUARY HEADER -->
-  <header class="sticky top-0 z-30 border-b backdrop-blur-md transition-colors duration-300"
-          style="background-color: color-mix(in srgb, var(--bg-primary) 88%, transparent); border-color: var(--border-color);">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
-      <!-- Brand Logo (Returns to Page 01 Welcome) -->
-      <button onclick="navigateTo('welcome')" class="flex items-center gap-2.5 text-left group focus:outline-none">
-        <div class="w-8 h-8 rounded-2xl flex items-center justify-center transition-transform group-hover:scale-105"
-             style="background-color: var(--accent-soft); color: var(--accent-primary);">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21c-4.5-2-8-6.2-8-11 0-3.3 2.7-6 6-6 2.1 0 3.9 1.1 5 2.7C16.1 5.1 17.9 4 20 4c3.3 0 6 2.7 6 6 0 4.8-3.5 9-8 11z" transform="scale(0.82) translate(2,2)"/>
-          </svg>
-        </div>
-        <span class="font-serif-soft font-semibold tracking-tight text-base sm:text-lg">FocusFlow</span>
-      </button>
+<body class="w-full min-h-screen bg-[#f4f7f4] text-[#1f3329] flex flex-col m-0 p-0 overflow-x-hidden">
 
-      <!-- Context-Aware Page Switchers + Ambient & Theme Controls -->
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <button id="ctx-btn-primary" onclick="navigateTo('tasks')"
-                class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition-all"
-                style="border-color: var(--border-color); background-color: var(--bg-card); color: var(--text-primary);">
-          <svg id="ctx-btn-primary-icon" class="w-3.5 h-3.5" style="color: var(--accent-primary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 0 012 2m-6 9l2 2 4-4"/>
-          </svg>
-          <span id="ctx-btn-primary-label">Task Planner</span>
-        </button>
-
-        <button id="ctx-btn-secondary" onclick="navigateTo('stats')"
-                class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition-all"
-                style="border-color: var(--border-color); background-color: var(--bg-card); color: var(--text-primary);">
-          <svg id="ctx-btn-secondary-icon" class="w-3.5 h-3.5" style="color: var(--accent-primary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-          </svg>
-          <span id="ctx-btn-secondary-label">Focus Stats</span>
-        </button>
-
-        <!-- Ambient Soundscape Toggle -->
-        <button id="sound-toggle-btn" onclick="toggleAmbientSound()"
-                class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium border transition-all"
-                style="border-color: var(--border-color); background-color: var(--bg-card); color: var(--text-secondary);"
-                title="Toggle or switch ambient soundscapes">
-          <svg id="sound-icon-off" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
-          </svg>
-          <svg id="sound-icon-on" class="w-3.5 h-3.5 hidden" style="color: var(--accent-primary);" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
-          </svg>
-          <span class="hidden md:inline" id="sound-label">Ambience</span>
-        </button>
-
-        <!-- Day / Evening Theme Toggle -->
-        <button onclick="toggleTheme()"
-                class="p-2 rounded-xl border transition-all"
-                style="border-color: var(--border-color); background-color: var(--bg-card); color: var(--text-secondary);"
-                title="Switch between Botanical Light & Evening Moss">
-          <svg id="theme-sun-icon" class="w-3.5 h-3.5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-          </svg>
-          <svg id="theme-moon-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-          </svg>
-        </button>
-      </div>
+  <!-- Full-Width Top Navigation Bar -->
+  <header class="w-full bg-[#e6efe8] border-b border-[#cfe0d5] px-8 py-4 flex flex-wrap items-center justify-between">
+    <div class="flex items-center gap-3">
+      <span class="text-2xl">🌿</span>
+      <h1 class="font-serif-title text-2xl font-semibold tracking-tight text-[#1a3326]">FocusFlow</h1>
     </div>
+
+    <!-- 4-Page Navigation Tabs -->
+    <nav class="flex items-center gap-2 sm:gap-4">
+      <button onclick="switchPage('timer')" id="nav-timer" class="nav-btn px-4 py-2 rounded-lg text-sm font-semibold bg-[#2d5a43] text-white transition">
+        Focus Timer
+      </button>
+      <button onclick="switchPage('tasks')" id="nav-tasks" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-[#2d5a43] hover:bg-[#d5e5da] transition">
+        Task Planner
+      </button>
+      <button onclick="switchPage('stats')" id="nav-stats" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-[#2d5a43] hover:bg-[#d5e5da] transition">
+        Stats & Wisdom
+      </button>
+      <button onclick="switchPage('sounds')" id="nav-sounds" class="nav-btn px-4 py-2 rounded-lg text-sm font-medium text-[#2d5a43] hover:bg-[#d5e5da] transition">
+        Soundscapes
+      </button>
+    </nav>
   </header>
 
-  <!-- HTML5 AMBIENT SOUNDSCAPE AUDIO STREAMS -->
-  <div id="ambient-audio-bank" class="hidden" aria-hidden="true">
-    <audio id="audio-rain" loop preload="none" crossorigin="anonymous">
-      <source src="https://actions.google.com/sounds/v1/weather/rain_heavy_loud.ogg" type="audio/ogg">
-    </audio>
-    <audio id="audio-fire" loop preload="none" crossorigin="anonymous">
-      <source src="https://actions.google.com/sounds/v1/ambiences/fire.ogg" type="audio/ogg">
-    </audio>
-    <audio id="audio-waves" loop preload="none" crossorigin="anonymous">
-      <source src="https://actions.google.com/sounds/v1/water/waves_crashing_on_rock_beach.ogg" type="audio/ogg">
-    </audio>
-    <audio id="audio-airplane" loop preload="none" crossorigin="anonymous">
-      <source src="https://actions.google.com/sounds/v1/ambiences/airplane_cabin.ogg" type="audio/ogg">
-    </audio>
-    <audio id="audio-crowd" loop preload="none" crossorigin="anonymous">
-      <source src="https://actions.google.com/sounds/v1/ambiences/coffee_shop.ogg" type="audio/ogg">
-    </audio>
-  </div>
+  <!-- Full-Width Main Workspace (No max-w-* constraints) -->
+  <main class="w-full flex-1 px-8 py-8 flex flex-col">
 
-  <!-- AMBIENT SOUNDSCAPE PICKER MODAL -->
-  <div id="soundscape-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="surface-card rounded-3xl p-6 max-w-sm w-full text-center shadow-xl">
-      <div class="w-11 h-11 rounded-2xl mx-auto mb-3 flex items-center justify-center"
-           style="background-color: var(--accent-soft); color: var(--accent-primary);">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
-        </svg>
-      </div>
-      <h3 class="font-serif-soft text-lg font-semibold mb-1">Focus Soundscapes</h3>
-      <p class="text-xs mb-4" style="color: var(--text-secondary);">Choose an immersive audio texture for deep work.</p>
+    <!-- PAGE 1: METAMORPHOSIS FOCUS TIMER -->
+    <section id="page-timer" class="page-section w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      
+      <!-- Left Column: Timer & Metamorphosis Stage (8 cols on laptop) -->
+      <div class="lg:col-span-8 w-full bg-white rounded-2xl border border-[#d8e6dd] p-10 flex flex-col items-center justify-center shadow-sm">
+        <span id="stage-badge" class="px-4 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#e6efe8] text-[#2d5a43] mb-6">
+          Stage 1: Caterpillar (Focus)
+        </span>
 
-      <div class="space-y-2 mb-5 text-left">
-        <button onclick="selectSoundscape('rain')" class="w-full p-2.5 rounded-xl border flex items-center justify-between text-xs font-medium transition-all"
-                style="border-color: var(--border-color); background-color: var(--bg-subtle);">
-          <span>🌧️ Gentle Rain</span>
-          <span id="sound-badge-rain" class="text-[10px] px-2 py-0.5 rounded-full" style="background-color: var(--accent-soft); color: var(--accent-primary);">Active</span>
-        </button>
-        <button onclick="selectSoundscape('fire')" class="w-full p-2.5 rounded-xl border flex items-center justify-between text-xs font-medium transition-all"
-                style="border-color: var(--border-color); background-color: var(--bg-subtle);">
-          <span>🔥 Crackling Fireplace</span>
-          <span id="sound-badge-fire" class="text-[10px] px-2 py-0.5 rounded-full hidden" style="background-color: var(--accent-soft); color: var(--accent-primary);">Active</span>
-        </button>
-        <button onclick="selectSoundscape('waves')" class="w-full p-2.5 rounded-xl border flex items-center justify-between text-xs font-medium transition-all"
-                style="border-color: var(--border-color); background-color: var(--bg-subtle);">
-          <span>🌊 Beach Ocean Waves</span>
-          <span id="sound-badge-waves" class="text-[10px] px-2 py-0.5 rounded-full hidden" style="background-color: var(--accent-soft); color: var(--accent-primary);">Active</span>
-        </button>
-        <button onclick="selectSoundscape('airplane')" class="w-full p-2.5 rounded-xl border flex items-center justify-between text-xs font-medium transition-all"
-                style="border-color: var(--border-color); background-color: var(--bg-subtle);">
-          <span>✈️ Airplane Cabin Above Clouds</span>
-          <span id="sound-badge-airplane" class="text-[10px] px-2 py-0.5 rounded-full hidden" style="background-color: var(--accent-soft); color: var(--accent-primary);">Active</span>
-        </button>
-        <button onclick="selectSoundscape('crowd')" class="w-full p-2.5 rounded-xl border flex items-center justify-between text-xs font-medium transition-all"
-                style="border-color: var(--border-color); background-color: var(--bg-subtle);">
-          <span>☕ Coffee Shop &amp; Crowd Chatter</span>
-          <span id="sound-badge-crowd" class="text-[10px] px-2 py-0.5 rounded-full hidden" style="background-color: var(--accent-soft); color: var(--accent-primary);">Active</span>
-        </button>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button onclick="stopAmbientSound()"
-                class="flex-1 py-2 px-3 rounded-xl text-xs font-medium border transition-all"
-                style="border-color: var(--border-color); color: var(--text-secondary);">
-          Turn Off
-        </button>
-        <button onclick="closeSoundscapeModal()"
-                class="flex-1 py-2 px-3 rounded-xl text-xs font-medium text-white transition-all"
-                style="background-color: var(--accent-primary);">
-          Done
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- MAIN CONTENT CONTAINER -->
-  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-4 sm:py-6 flex flex-col justify-center">
-
-    <!-- =================================================================== -->
-    <!-- PAGE 01: STARTING ANIMATION & WELCOME SANCTUARY                     -->
-    <!-- =================================================================== -->
-    <section id="page-welcome" class="page-section active">
-      <div class="surface-card rounded-[2rem] p-6 sm:p-10 text-center max-w-xl mx-auto relative overflow-hidden">
-        <div class="welcome-halo w-52 h-52 rounded-full mx-auto -mt-14 mb-2 pointer-events-none"
-             style="background: radial-gradient(circle, var(--accent-soft) 0%, transparent 70%);"></div>
-
-        <!-- Animated Botanical Butterfly Emblem -->
-        <div class="relative -mt-36 mb-4 flex justify-center">
-          <div class="w-24 h-24 rounded-[1.75rem] flex items-center justify-center shadow-sm border"
-               style="background-color: var(--bg-primary); border-color: var(--border-color);">
-            <svg class="w-14 h-14" viewBox="0 0 100 100">
-              <defs>
-                <linearGradient id="welcomeWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#4D7C64" />
-                  <stop offset="55%" stop-color="#84B59C" />
-                  <stop offset="100%" stop-color="#D49A6A" />
-                </linearGradient>
-              </defs>
-              <g class="wing-perched-left" style="transform-origin: 50px 52px;">
-                <path d="M48 48 C28 24, 10 34, 18 54 C24 66, 40 60, 48 53 Z" fill="url(#welcomeWingGrad)" opacity="0.92"/>
-                <path d="M48 55 C32 58, 22 74, 34 80 C42 84, 47 70, 48 58 Z" fill="#D49A6A" opacity="0.85"/>
-              </g>
-              <g class="wing-perched-right" style="transform-origin: 50px 52px;">
-                <path d="M52 48 C72 24, 90 34, 82 54 C76 66, 60 60, 52 53 Z" fill="url(#welcomeWingGrad)" opacity="0.92"/>
-                <path d="M52 55 C68 58, 78 74, 66 80 C58 84, 53 70, 52 58 Z" fill="#D49A6A" opacity="0.85"/>
-              </g>
-              <rect x="48.5" y="38" width="3" height="32" rx="1.5" fill="#1F2421"/>
-              <path d="M49 38 Q43 29 39 30" fill="none" stroke="#1F2421" stroke-width="1.5" stroke-linecap="round"/>
-              <path d="M51 38 Q57 29 61 30" fill="none" stroke="#1F2421" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-          </div>
+        <!-- Metamorphosis Visual -->
+        <div id="metamorphosis-icon" class="text-8xl my-4 transition-transform duration-500">
+          🐛
         </div>
 
-        <p class="text-[11px] uppercase tracking-[0.2em] font-semibold mb-1.5" style="color: var(--accent-primary);">
-          Welcome to FocusFlow
-        </p>
-        <h1 class="font-serif-soft text-2xl sm:text-3xl font-semibold tracking-tight mb-2.5">
-          Breathe in, settle your mind, and begin gently.
-        </h1>
-        <p class="text-xs sm:text-sm max-w-md mx-auto leading-relaxed mb-6" style="color: var(--text-secondary);">
-          As you stay immersed in deep work, a tiny caterpillar nibbles leaves, weaves a golden chrysalis, and emerges as a butterfly when your session completes.
-        </p>
-
-        <div class="grid grid-cols-3 gap-2.5 max-w-md mx-auto mb-6 text-left">
-          <div class="subtle-box rounded-2xl p-3">
-            <div class="text-[11px] font-semibold mb-0.5" style="color: var(--accent-primary);">1. Nourish</div>
-            <p class="text-[11px] leading-snug" style="color: var(--text-secondary);">Caterpillar munches leaves while you focus.</p>
-          </div>
-          <div class="subtle-box rounded-2xl p-3">
-            <div class="text-[11px] font-semibold mb-0.5" style="color: var(--accent-break);">2. Transform</div>
-            <p class="text-[11px] leading-snug" style="color: var(--text-secondary);">Weaves a calm chrysalis mid-session.</p>
-          </div>
-          <div class="subtle-box rounded-2xl p-3">
-            <div class="text-[11px] font-semibold mb-0.5" style="color: var(--accent-primary);">3. Take Flight</div>
-            <p class="text-[11px] leading-snug" style="color: var(--text-secondary);">Emerges &amp; flies when time completes.</p>
-          </div>
+        <!-- Timer Display -->
+        <div id="timer-display" class="text-7xl sm:text-8xl font-bold tracking-tight text-[#1a3326] my-4 tabular-nums">
+          25:00
         </div>
 
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5">
-          <button onclick="navigateTo('timer')"
-                  class="w-full sm:w-auto px-7 py-3 rounded-2xl font-medium text-sm text-white shadow-sm transition-all hover:opacity-95 active:scale-[0.99]"
-                  style="background-color: var(--accent-primary);">
-            Enter Focus Sanctuary &rarr;
+        <!-- Progress Bar -->
+        <div class="w-full max-w-xl bg-[#e6efe8] h-3 rounded-full overflow-hidden my-6">
+          <div id="progress-bar" class="bg-[#2d5a43] h-full w-0 transition-all duration-500"></div>
+        </div>
+
+        <!-- Controls -->
+        <div class="flex items-center gap-4 mt-2">
+          <button onclick="startTimer()" class="px-8 py-3 rounded-xl bg-[#2d5a43] hover:bg-[#224634] text-white font-semibold shadow-sm transition">
+            Start Focus
           </button>
-          <button onclick="navigateTo('tasks')"
-                  class="w-full sm:w-auto px-5 py-3 rounded-2xl font-medium text-sm border transition-all hover:opacity-85"
-                  style="border-color: var(--border-color); color: var(--text-secondary);">
-            Plan Today's Tasks
+          <button onclick="pauseTimer()" class="px-6 py-3 rounded-xl bg-[#e6efe8] hover:bg-[#d5e5da] text-[#1f3329] font-semibold transition">
+            Pause
+          </button>
+          <button onclick="resetTimer()" class="px-6 py-3 rounded-xl border border-[#cfe0d5] hover:bg-[#f4f7f4] text-[#4b6658] font-medium transition">
+            Reset
           </button>
         </div>
       </div>
-    </section>
 
-    <!-- =================================================================== -->
-    <!-- PAGE 02: FOCUS TIMER & CATERPILLAR-TO-BUTTERFLY SANCTUARY           -->
-    <!-- =================================================================== -->
-    <section id="page-timer" class="page-section">
-      <div class="max-w-lg mx-auto">
-        <div class="surface-card rounded-[2rem] p-4 sm:p-6 text-center transition-all duration-500">
-
-          <!-- Three Timing Mode Tabs -->
-          <div class="inline-flex p-1 rounded-2xl mb-3" style="background-color: var(--bg-subtle);">
-            <button id="mode-pomodoro" onclick="requestModeSwitch('pomodoro')"
-                    class="px-4 py-1.5 rounded-xl text-xs font-medium transition-all">
-              Pomodoro
-            </button>
-            <button id="mode-stopwatch" onclick="requestModeSwitch('stopwatch')"
-                    class="px-4 py-1.5 rounded-xl text-xs font-medium transition-all">
-              Stopwatch
-            </button>
-            <button id="mode-timer" onclick="requestModeSwitch('timer')"
-                    class="px-4 py-1.5 rounded-xl text-xs font-medium transition-all">
-              Timer
-            </button>
-          </div>
-
-          <!-- Custom Timer Controls -->
-          <div id="custom-timer-panel" class="hidden mb-3 p-3 rounded-2xl text-left transition-all"
-               style="background-color: var(--bg-subtle); border: 1px solid var(--border-color);">
-            <div class="grid grid-cols-3 gap-2.5">
-              <div>
-                <label class="block text-[10px] font-medium mb-1" style="color: var(--text-secondary);">Study (min)</label>
-                <input id="custom-study-mins" type="number" min="1" max="240" value="45"
-                       onchange="applyCustomTimerConfig()" oninput="applyCustomTimerConfig()"
-                       class="w-full rounded-xl px-2.5 py-1 text-xs mono-num focus:outline-none"
-                       style="background-color: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary);" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-medium mb-1" style="color: var(--text-secondary);">Breaks</label>
-                <input id="custom-break-count" type="number" min="0" max="10" value="2"
-                       onchange="applyCustomTimerConfig()" oninput="applyCustomTimerConfig()"
-                       class="w-full rounded-xl px-2.5 py-1 text-xs mono-num focus:outline-none"
-                       style="background-color: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary);" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-medium mb-1" style="color: var(--text-secondary);">Break (min)</label>
-                <input id="custom-break-mins" type="number" min="1" max="60" value="5"
-                       onchange="applyCustomTimerConfig()" oninput="applyCustomTimerConfig()"
-                       class="w-full rounded-xl px-2.5 py-1 text-xs mono-num focus:outline-none"
-                       style="background-color: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary);" />
-              </div>
-            </div>
-          </div>
-
-          <!-- ACTIVE CLOCK DISPLAY -->
-          <div id="active-clock-above" class="hidden mb-1.5 transition-all duration-500">
-            <div id="active-timer-display" class="mono-num text-3xl sm:text-4xl font-semibold tracking-tight leading-none">
-              25:00
-            </div>
-            <p id="active-stage-caption" class="text-[11px] font-medium mt-1" style="color: var(--accent-primary);">
-              Caterpillar nibbling fresh leaves...
-            </p>
-          </div>
-
-          <!-- ORGANIC PEBBLE RING + CATERPILLAR-TO-BUTTERFLY SANCTUARY -->
-          <div class="relative w-64 h-60 sm:w-[272px] sm:h-[256px] mx-auto my-1 flex items-center justify-center">
-            <svg class="w-full h-full overflow-visible" viewBox="0 0 280 264">
-              <defs>
-                <linearGradient id="leaf-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#8BB89F" />
-                  <stop offset="100%" stop-color="#4D7C64" />
-                </linearGradient>
-                <linearGradient id="leaf-grad-light" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#A6CBB5" />
-                  <stop offset="100%" stop-color="#65967C" />
-                </linearGradient>
-                <linearGradient id="wing-upper-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop id="wing-upper-stop-1" offset="0%" stop-color="#E59A54" />
-                  <stop id="wing-upper-stop-2" offset="52%" stop-color="#F2C57C" />
-                  <stop id="wing-upper-stop-3" offset="100%" stop-color="#5E9E82" />
-                </linearGradient>
-                <linearGradient id="wing-lower-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop id="wing-lower-stop-1" offset="0%" stop-color="#4D7C64" />
-                  <stop id="wing-lower-stop-2" offset="55%" stop-color="#87BFA3" />
-                  <stop id="wing-lower-stop-3" offset="100%" stop-color="#E8B06B" />
-                </linearGradient>
-                <linearGradient id="chrysalis-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#9BC7AE" />
-                  <stop offset="50%" stop-color="#6FA388" />
-                  <stop offset="100%" stop-color="#D9A86C" />
-                </linearGradient>
-                <linearGradient id="sanctuary-sky-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#87BFA3" stop-opacity="0.16" />
-                  <stop offset="65%" stop-color="#F2C57C" stop-opacity="0.08" />
-                  <stop offset="100%" stop-color="#4D7C64" stop-opacity="0.02" />
-                </linearGradient>
-                <linearGradient id="sanctuary-ground-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#6FA388" stop-opacity="0.22" />
-                  <stop offset="100%" stop-color="#4D7C64" stop-opacity="0.32" />
-                </linearGradient>
-                <clipPath id="pebble-inner-clip">
-                  <rect x="9" y="9" width="262" height="246" rx="123" />
-                </clipPath>
-                <mask id="feeding-leaf-mask">
-                  <rect x="150" y="150" width="70" height="60" fill="white" />
-                  <circle id="leaf-bite-1" cx="169" cy="183" r="6.5" fill="black" opacity="0" style="transition: opacity 0.45s ease;" />
-                  <circle id="leaf-bite-2" cx="177" cy="177" r="7.2" fill="black" opacity="0" style="transition: opacity 0.45s ease;" />
-                  <circle id="leaf-bite-3" cx="184" cy="186" r="7.5" fill="black" opacity="0" style="transition: opacity 0.45s ease;" />
-                </mask>
-              </defs>
-
-              <rect x="6" y="6" width="268" height="252" rx="126"
-                    fill="none" stroke-width="6" class="progress-ring-bg" />
-              <rect id="timer-pebble-path" x="6" y="6" width="268" height="252" rx="126"
-                    fill="none" stroke="#4D7C64" stroke-width="6"
-                    stroke-dasharray="816" stroke-dashoffset="0"
-                    class="progress-ring-fill" />
-
-              <g id="sanctuary-scene" clip-path="url(#pebble-inner-clip)" class="opacity-0 transition-opacity duration-500 pointer-events-none">
-                <rect x="6" y="6" width="268" height="252" fill="url(#sanctuary-sky-grad)" />
-
-                <g id="setting-sun-group" style="transition: transform 0.8s linear;">
-                  <circle cx="206" cy="58" r="24" fill="#F2C57C" opacity="0.22" />
-                  <circle cx="206" cy="58" r="14" fill="#F6D594" opacity="0.26" />
-                </g>
-                <path d="M 56 64 Q 68 56 82 62 Q 94 57 104 64 Z" fill="var(--text-secondary)" opacity="0.09" />
-                <path d="M 158 44 Q 168 38 180 43 Q 190 39 198 44 Z" fill="var(--text-secondary)" opacity="0.08" />
-
-                <g class="distant-bird-glide" opacity="0.34" stroke="var(--text-secondary)" stroke-width="1.3" fill="none" stroke-linecap="round">
-                  <path d="M 124 72 Q 128 67 132 71 Q 136 67 140 72" />
-                  <path d="M 142 82 Q 145 78 148 81 Q 151 78 154 82" />
-                </g>
-
-                <path d="M 6 218 Q 85 198 155 212 T 274 206 L 274 260 L 6 260 Z"
-                      fill="url(#sanctuary-ground-grad)" />
-
-                <g class="distant-bird-glide" style="animation-delay: -2.8s;" opacity="0.38" stroke="var(--text-secondary)" stroke-width="1.2" fill="none" stroke-linecap="round">
-                  <path d="M 186 196 Q 189 192 192 195 Q 195 192 198 196" />
-                  <path d="M 203 202 Q 205.5 198.5 208 201 Q 210.5 198.5 213 202" />
-                </g>
-
-                <g id="treetop-canopy-spots">
-                  <circle cx="24" cy="212" r="38" fill="#4D7C64" opacity="0.34" />
-                  <circle cx="48" cy="186" r="32" fill="#6FA388" opacity="0.30" />
-                  <circle cx="64" cy="222" r="30" fill="#8BB89F" opacity="0.28" />
-                  <circle cx="94" cy="184" r="24" fill="#6FA388" opacity="0.22" />
-                  <circle cx="124" cy="168" r="26" fill="#8BB89F" opacity="0.20" />
-                  <circle cx="152" cy="178" r="22" fill="#4D7C64" opacity="0.16" />
-                  <circle cx="112" cy="206" r="20" fill="#6FA388" opacity="0.18" />
-                </g>
-
-                <g id="botanical-branch">
-                  <path d="M 38 232 Q 74 218 118 198"
-                        fill="none" stroke="var(--branch-color)" stroke-width="4.4" stroke-linecap="round" />
-                  <path d="M 22 234 Q 86 204 154 188 T 226 172"
-                        fill="none" stroke="var(--branch-color)" stroke-width="6.5" stroke-linecap="round" />
-                  <path d="M 142 190 Q 162 152 194 144"
-                        fill="none" stroke="var(--branch-color)" stroke-width="3.6" stroke-linecap="round" />
-
-                  <path d="M 104 201 C 88 184 92 166 112 168 C 122 178 116 193 104 201 Z"
-                        fill="url(#leaf-grad-light)" opacity="0.88" />
-                  <path d="M 104 201 Q 106 184 111 171" fill="none" stroke="#FCFDFB" stroke-width="1" opacity="0.55" />
-
-                  <path d="M 192 145 C 204 126 226 125 232 140 C 221 151 204 150 192 145 Z"
-                        fill="url(#leaf-grad-light)" opacity="0.92" />
-                  <path d="M 193 145 Q 212 138 229 140" fill="none" stroke="#FCFDFB" stroke-width="1" opacity="0.55" />
-
-                  <path d="M 206 176 C 216 157 238 156 243 171 C 232 182 216 181 206 176 Z"
-                        fill="url(#leaf-grad)" opacity="0.95" />
-                  <path d="M 207 176 Q 225 169 240 171" fill="none" stroke="#FCFDFB" stroke-width="1" opacity="0.5" />
-
-                  <g id="target-leaf" mask="url(#feeding-leaf-mask)">
-                    <path d="M 164 185 C 176 164 204 166 206 184 C 194 198 175 196 164 185 Z"
-                          fill="url(#leaf-grad)" />
-                    <path d="M 165 185 Q 186 180 203 183" fill="none" stroke="#FCFDFB" stroke-width="1.1" opacity="0.5" />
-                  </g>
-                </g>
-
-                <!-- STAGE 1: CATERPILLAR -->
-                <g id="stage-caterpillar" class="meta-part" style="opacity: 1;">
-                  <g class="caterpillar-body-inch">
-                    <line x1="120" y1="196" x2="119" y2="201" stroke="#3B634E" stroke-width="2" stroke-linecap="round" />
-                    <line x1="130" y1="194" x2="129" y2="199" stroke="#3B634E" stroke-width="2" stroke-linecap="round" />
-                    <line x1="140" y1="192" x2="140" y2="197" stroke="#3B634E" stroke-width="2" stroke-linecap="round" />
-                    <line x1="149" y1="190" x2="150" y2="195" stroke="#3B634E" stroke-width="2" stroke-linecap="round" />
-
-                    <circle cx="116" cy="192" r="6.5" fill="#689F82" />
-                    <circle cx="125" cy="190" r="7.5" fill="#7BB095" />
-                    <circle cx="135" cy="188" r="8" fill="#5D9478" />
-                    <circle cx="145" cy="186" r="8" fill="#7BB095" />
-                    <path d="M125 183 L125 186 M135 181 L135 184 M145 179 L145 182"
-                          stroke="#F2C57C" stroke-width="2" stroke-linecap="round" />
-                  </g>
-
-                  <g class="caterpillar-head-munch">
-                    <circle cx="156" cy="184" r="8.2" fill="#4D7C64" />
-                    <circle cx="159" cy="182" r="1.6" fill="#FCFDFB" />
-                    <circle cx="159.5" cy="182" r="0.8" fill="#1F2421" />
-                    <path d="M156 176 Q158 170 162 169" fill="none" stroke="#4D7C64" stroke-width="1.5" stroke-linecap="round" />
-                    <path d="M159 177 Q163 171 166 171" fill="none" stroke="#4D7C64" stroke-width="1.5" stroke-linecap="round" />
-                  </g>
-                </g>
-
-                <!-- STAGE 1.5: SILK COCOON WEAVE -->
-                <g id="stage-silk-weave" class="meta-part" style="opacity: 0; transform-origin: 175px 176px;">
-                  <ellipse cx="175" cy="178" rx="16" ry="24" fill="none" stroke="#E8C88B" stroke-width="1.6" class="silk-weave-ring" />
-                  <ellipse cx="175" cy="178" rx="11" ry="18" fill="none" stroke="#F6E2B3" stroke-width="1.2" class="silk-weave-ring" />
-                </g>
-
-                <!-- STAGE 2: GOLDEN-JADE CHRYSALIS -->
-                <g id="stage-chrysalis" class="meta-part" style="opacity: 0; transform: scale(0.75); transform-origin: 175px 148px;">
-                  <circle cx="175" cy="180" r="26" fill="#E8B968" class="chrysalis-aura" />
-
-                  <g class="chrysalis-sway">
-                    <line x1="175" y1="148" x2="175" y2="159" stroke="#D9C7A3" stroke-width="1.9" stroke-linecap="round" />
-                    <circle cx="175" cy="148" r="2.2" fill="#D9C7A3" />
-                    <path d="M 175 158 C 163 161 160 176 165 191 C 168 200 173 206 175 208 C 177 206 182 200 185 191 C 190 176 187 161 175 158 Z"
-                      fill="url(#chrysalis-grad)" stroke="#4D7C64" stroke-width="1.3" />
-                    <path d="M 165 171 Q 175 175 185 171" fill="none" stroke="#F6E2B3" stroke-width="1.3" stroke-linecap="round" opacity="0.85" />
-                    <path d="M 164 181 Q 175 185 186 181" fill="none" stroke="#F6E2B3" stroke-width="1.3" stroke-linecap="round" opacity="0.85" />
-                    <path d="M 167 191 Q 175 194 183 191" fill="none" stroke="#F6E2B3" stroke-width="1.2" stroke-linecap="round" opacity="0.75" />
-                  </g>
-                </g>
-
-                <!-- STAGE 3 & 4: ORNATE MULTI-LAYERED BUTTERFLY -->
-                <g id="stage-butterfly" class="meta-part" style="opacity: 0; transform: scale(0.7); transform-origin: 160px 156px;">
-                  <circle cx="114" cy="112" r="2.2" fill="#F2C57C" class="pollen-spark" />
-                  <circle cx="206" cy="116" r="2" fill="#87BFA3" class="pollen-spark" style="animation-delay: 0.9s;" />
-                  <circle cx="160" cy="96" r="2.4" fill="#E8B06B" class="pollen-spark" style="animation-delay: 1.5s;" />
-
-                  <g id="butterfly-flight-wrapper">
-                    <g id="butterfly-wing-left" class="wing-perched-left">
-                      <path d="M 157 148 C 124 106 86 116 98 148 C 106 166 138 162 157 154 Z"
-                        fill="url(#wing-upper-grad)" stroke="#2F4F3E" stroke-width="1.6" />
-                      <path d="M 153 149 L 114 131 M 151 151 L 108 144 M 148 153 L 116 155"
-                        stroke="#2F4F3E" stroke-width="1" opacity="0.45" />
-                      <circle cx="111" cy="133" r="4" fill="#FCFDFB" opacity="0.85" />
-                      <circle cx="111" cy="133" r="1.8" fill="#2F4F3E" />
-
-                      <path d="M 157 158 C 126 160 102 180 114 196 C 125 208 148 190 158 166 Z"
-                        fill="url(#wing-lower-grad)" stroke="#2F4F3E" stroke-width="1.5" />
-                      <circle id="wing-spot-left" cx="122" cy="184" r="3.5" fill="#F6D594" opacity="0.85" />
-                    </g>
-
-                    <g id="butterfly-wing-right" class="wing-perched-right">
-                      <path d="M 163 148 C 196 106 234 116 222 148 C 214 166 182 162 163 154 Z"
-                        fill="url(#wing-upper-grad)" stroke="#2F4F3E" stroke-width="1.6" />
-                      <path d="M 167 149 L 206 131 M 169 151 L 212 144 M 172 153 L 204 155"
-                        stroke="#2F4F3E" stroke-width="1" opacity="0.45" />
-                      <circle cx="209" cy="133" r="4" fill="#FCFDFB" opacity="0.85" />
-                      <circle cx="209" cy="133" r="1.8" fill="#2F4F3E" />
-
-                      <path d="M 163 158 C 194 160 218 180 206 196 C 195 208 172 190 162 166 Z"
-                        fill="url(#wing-lower-grad)" stroke="#2F4F3E" stroke-width="1.5" />
-                      <circle id="wing-spot-right" cx="198" cy="184" r="3.5" fill="#F6D594" opacity="0.85" />
-                    </g>
-
-                    <rect x="158" y="138" width="4" height="36" rx="2" fill="#24332B" />
-                    <circle cx="160" cy="136" r="3.2" fill="#24332B" />
-                    <path d="M 159 134 Q 150 120 144 122" fill="none" stroke="#24332B" stroke-width="1.5" stroke-linecap="round" />
-                    <path d="M 161 134 Q 170 120 176 122" fill="none" stroke="#24332B" stroke-width="1.5" stroke-linecap="round" />
-                  </g>
-                </g>
-              </g>
-            </svg>
-
-            <!-- IDLE CENTER CLOCK DISPLAY -->
-            <div id="idle-clock-inside" class="absolute inset-0 flex flex-col items-center justify-center px-6 transition-opacity duration-300">
-              <div id="idle-timer-display" class="mono-num text-4xl sm:text-5xl font-semibold tracking-tight leading-none">
-                25:00
-              </div>
-              <p id="idle-mode-hint" class="text-[11px] mt-2 font-medium" style="color: var(--text-secondary);">
-                25m Focus &bull; 5m Rest
-              </p>
-            </div>
-          </div>
-
-          <!-- PRIMARY CONTROLS ROW -->
-          <div class="flex flex-wrap items-center justify-center gap-2 mt-2">
-            <button id="start-pause-btn" onclick="toggleTimer()"
-                    class="px-5 py-2.5 rounded-2xl font-medium text-xs sm:text-sm text-white shadow-sm transition-all hover:opacity-95 active:scale-[0.98]"
-                    style="background-color: var(--accent-primary);">
-              Start
-            </button>
-
-            <button id="mid-break-btn" onclick="toggleBreakPhase()"
-                    class="px-3.5 py-2.5 rounded-2xl font-medium text-xs border transition-all hover:opacity-90 active:scale-[0.98]"
-                    style="background-color: var(--accent-break-soft); border-color: var(--accent-break); color: var(--text-primary);">
-              Start Break
-            </button>
-
-            <button onclick="resetTimer()"
-                    class="px-4 py-2.5 rounded-2xl font-medium text-xs sm:text-sm border transition-all hover:opacity-80 active:scale-[0.98]"
-                    style="border-color: var(--border-color); color: var(--text-secondary);">
-              Reset
-            </button>
-          </div>
-
-          <!-- BHAGAVAD GITA MOTIVATIONAL QUOTE DISPLAY -->
-          <div class="mt-3.5 px-3">
-            <button onclick="nextMotivationalQuote()" title="Click for another Bhagavad Gita verse"
-                    class="w-full rounded-2xl px-4 py-2.5 text-center transition-all hover:opacity-90 group focus:outline-none"
-                    style="background-color: color-mix(in srgb, var(--bg-subtle) 65%, transparent); border: 1px dashed var(--border-color);">
-              <p id="timer-quote-text" class="font-serif-soft italic text-xs sm:text-[13px] leading-relaxed" style="color: var(--text-primary);">
-                &ldquo;Yoga is skill and excellence in action.&rdquo;
-              </p>
-              <span id="timer-quote-author" class="block text-[10px] mt-1 font-medium tracking-wide" style="color: var(--text-secondary);">
-                &mdash; Bhagavad Gita 2.50 &bull; tap for another
-              </span>
-            </button>
-          </div>
-
-          <!-- WORKING ON TASK BAR -->
-          <div id="working-on-container" class="mt-3 pt-2.5 border-t transition-all duration-300" style="border-color: var(--border-color);">
-            <div class="w-full box-border flex items-center gap-2 rounded-2xl px-3 py-2 text-left"
-                 style="background-color: var(--bg-subtle); border: 1px solid var(--border-color);">
-              <span class="text-[11px] font-medium shrink-0" style="color: var(--text-secondary);">Working on:</span>
-              <select id="pinned-task-select" onchange="selectPinnedTask(this.value)"
-                      class="w-full text-xs font-semibold rounded-xl px-2.5 py-1.5 border focus:outline-none cursor-pointer truncate"
-                      style="background-color: var(--bg-card); border-color: var(--border-color); color: var(--text-primary);">
-                <option value="">Select a task to focus on...</option>
-              </select>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- PAGE 03: TASK PLANNER                                               -->
-    <!-- =================================================================== -->
-    <section id="page-tasks" class="page-section">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+      <!-- Right Column: Quick Session Intentions & Ambient Toggle (4 cols on laptop) -->
+      <div class="lg:col-span-4 w-full bg-white rounded-2xl border border-[#d8e6dd] p-8 flex flex-col justify-between shadow-sm">
         <div>
-          <h2 class="font-serif-soft text-xl sm:text-2xl font-semibold tracking-tight">Task Planner</h2>
-          <p class="text-xs mt-0.5" style="color: var(--text-secondary);">Choose one intention at a time and send it straight to your timer.</p>
+          <h2 class="font-serif-title text-xl font-semibold text-[#1a3326] mb-2">Current Session Intention</h2>
+          <p class="text-sm text-[#567062] mb-4">Set one clear goal for this focus cycle.</p>
+          <input type="text" id="current-intention" placeholder="e.g., Complete DSA Arrays practice..."
+            class="w-full px-4 py-3 rounded-xl border border-[#cfe0d5] bg-[#f9fbf9] focus:outline-none focus:border-[#2d5a43] text-sm" />
         </div>
-        <div class="surface-card rounded-2xl px-4 py-2 flex items-center gap-3">
-          <span class="text-xs" style="color: var(--text-secondary);">Completed</span>
-          <span id="task-progress-text" class="mono-num text-sm font-semibold" style="color: var(--accent-primary);">1 / 4</span>
-          <div class="w-20 h-2 rounded-full overflow-hidden" style="background-color: var(--bg-subtle);">
-            <div id="task-progress-bar" class="h-full rounded-full transition-all duration-300" style="width: 25%; background-color: var(--accent-primary);"></div>
+
+        <div class="mt-8 pt-6 border-t border-[#e6efe8]">
+          <h3 class="text-sm font-semibold text-[#1a3326] mb-3">Quick Cycle Presets</h3>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="setDuration(25)" class="py-2 rounded-lg bg-[#e6efe8] hover:bg-[#d5e5da] text-sm font-medium text-[#2d5a43]">25m</button>
+            <button onclick="setDuration(45)" class="py-2 rounded-lg bg-[#e6efe8] hover:bg-[#d5e5da] text-sm font-medium text-[#2d5a43]">45m</button>
+            <button onclick="setDuration(60)" class="py-2 rounded-lg bg-[#e6efe8] hover:bg-[#d5e5da] text-sm font-medium text-[#2d5a43]">60m</button>
           </div>
         </div>
       </div>
+    </section>
 
-      <form onsubmit="addNewTask(event)" class="surface-card rounded-2xl p-3.5 mb-5 flex flex-col sm:flex-row gap-2.5">
-        <input id="new-task-title" type="text" required
-               placeholder="Add a gentle goal (e.g., Revise OS Scheduling Algorithms)..."
-               class="flex-1 rounded-xl px-3.5 py-2 text-xs sm:text-sm focus:outline-none"
-               style="background-color: var(--bg-subtle); border: 1px solid var(--border-color); color: var(--text-primary);" />
-        <div class="flex flex-wrap sm:flex-nowrap gap-2">
-          <select id="new-task-tag"
-                  class="rounded-xl px-3 py-2 text-xs font-medium focus:outline-none"
-                  style="background-color: var(--bg-subtle); border: 1px solid var(--border-color); color: var(--text-primary);">
-            <option value="Coding">Coding</option>
-            <option value="Study">Study</option>
-            <option value="Assignment">Assignment</option>
-            <option value="Reading">Reading</option>
-          </select>
-          <select id="new-task-priority"
-                  class="rounded-xl px-3 py-2 text-xs font-medium focus:outline-none"
-                  style="background-color: var(--bg-subtle); border: 1px solid var(--border-color); color: var(--text-primary);">
-            <option value="High">High</option>
-            <option value="Medium" selected>Medium</option>
+    <!-- PAGE 2: TASK PLANNER -->
+    <section id="page-tasks" class="page-section hidden w-full flex-1 flex flex-col bg-white rounded-2xl border border-[#d8e6dd] p-8 shadow-sm">
+      <div class="w-full flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-[#e6efe8]">
+        <div>
+          <h2 class="font-serif-title text-2xl font-semibold text-[#1a3326]">Daily Task Planner</h2>
+          <p class="text-sm text-[#567062]">Organize your study blocks with priority intentions.</p>
+        </div>
+        <div class="flex w-full sm:w-auto gap-3">
+          <input type="text" id="task-input" placeholder="Add a new study task..."
+            class="w-full sm:w-80 px-4 py-2.5 rounded-xl border border-[#cfe0d5] bg-[#f9fbf9] text-sm focus:outline-none focus:border-[#2d5a43]" />
+          <select id="task-priority" class="px-3 py-2.5 rounded-xl border border-[#cfe0d5] bg-[#f9fbf9] text-sm text-[#1f3329]">
+            <option value="High">High Priority</option>
+            <option value="Medium">Medium</option>
             <option value="Low">Low</option>
           </select>
-          <select id="new-task-cycles" title="Estimated focus sessions"
-                  class="rounded-xl px-3 py-2 text-xs font-medium mono-num focus:outline-none"
-                  style="background-color: var(--bg-subtle); border: 1px solid var(--border-color); color: var(--text-primary);">
-            <option value="1">1 cycle</option>
-            <option value="2" selected>2 cycles</option>
-            <option value="3">3 cycles</option>
-            <option value="4">4 cycles</option>
-          </select>
-          <button type="submit"
-                  class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-white transition-all hover:opacity-95 shrink-0"
-                  style="background-color: var(--accent-primary);">
-            + Add
-          </button>
-        </div>
-      </form>
-
-      <div class="mb-5">
-        <div class="flex items-center justify-between mb-2.5">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>
-            <h3 class="font-serif-soft text-sm sm:text-base font-semibold">Today&rsquo;s Top 3 Intentions</h3>
-          </div>
-          <span id="top-intentions-count" class="mono-num text-[11px] font-medium px-2.5 py-0.5 rounded-full"
-                style="background-color: var(--accent-soft); color: var(--accent-primary);">
-            2 / 3 pinned
-          </span>
-        </div>
-        <div id="top-intentions-list" class="space-y-2.5"></div>
-      </div>
-
-      <div class="flex items-center justify-between gap-2 mb-3">
-        <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--text-secondary);">All &amp; Backlog Tasks</h3>
-        <div class="flex items-center gap-1.5 overflow-x-auto">
-          <button onclick="setTaskFilter('all')" id="filter-all"
-                  class="px-3 py-1 rounded-xl text-xs font-medium transition-all"
-                  style="background-color: var(--accent-soft); color: var(--accent-primary);">
-            All
-          </button>
-          <button onclick="setTaskFilter('pending')" id="filter-pending"
-                  class="px-3 py-1 rounded-xl text-xs font-medium transition-all"
-                  style="color: var(--text-secondary);">
-            In Progress
-          </button>
-          <button onclick="setTaskFilter('completed')" id="filter-completed"
-                  class="px-3 py-1 rounded-xl text-xs font-medium transition-all"
-                  style="color: var(--text-secondary);">
-            Completed
+          <button onclick="addTask()" class="px-5 py-2.5 rounded-xl bg-[#2d5a43] text-white text-sm font-semibold hover:bg-[#224634] transition">
+            Add
           </button>
         </div>
       </div>
 
-      <div id="tasks-list" class="space-y-2.5"></div>
+      <ul id="task-list" class="w-full mt-6 space-y-3">
+        <!-- Tasks render here -->
+      </ul>
     </section>
 
-    <!-- =================================================================== -->
-    <!-- PAGE 04: FOCUS STATS & BUTTERFLY SANCTUARY LOG                      -->
-    <!-- =================================================================== -->
-    <section id="page-stats" class="page-section">
-      <div class="mb-4">
-        <h2 class="font-serif-soft text-xl sm:text-2xl font-semibold tracking-tight">Focus Stats &amp; Sanctuary</h2>
-        <p class="text-xs mt-0.5" style="color: var(--text-secondary);">Only genuinely completed sessions are logged here.</p>
-      </div>
+    <!-- PAGE 3: STATS & BHAGAVAD GITA WISDOM -->
+    <section id="page-stats" class="page-section hidden w-full flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-6 w-full bg-white rounded-2xl border border-[#d8e6dd] p-8 flex flex-col justify-center shadow-sm">
+        <h2 class="font-serif-title text-2xl font-semibold text-[#1a3326] mb-2">Daily Goal Progress</h2>
+        <p class="text-sm text-[#567062] mb-6">Target: 4 Focus Cycles per day</p>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5">
-        <div class="surface-card rounded-2xl p-4">
-          <div class="text-xs font-medium" id="stat-minutes-label" style="color: var(--text-secondary);">Verified Focus &bull; Sun</div>
-          <div class="mono-num text-2xl font-semibold mt-1" id="stat-minutes-today" style="color: var(--accent-primary);">75 mins</div>
-          <div class="text-[11px] mt-1" id="stat-minutes-sub" style="color: var(--text-secondary);">100% honest timer completion</div>
+        <div class="flex items-end gap-4 mb-4">
+          <span id="goal-percentage" class="text-6xl font-bold text-[#2d5a43]">0%</span>
+          <span id="cycles-count" class="text-sm text-[#567062] pb-2">(0 / 4 cycles completed)</span>
         </div>
-        <div class="surface-card rounded-2xl p-4">
-          <div class="text-xs font-medium" id="stat-sessions-label" style="color: var(--text-secondary);">Butterflies Released &bull; Sun</div>
-          <div class="mono-num text-2xl font-semibold mt-1" id="stat-sessions-count">3</div>
-          <div class="text-[11px] mt-1" id="stat-sessions-sub" style="color: var(--text-secondary);">Full metamorphoses on Sun</div>
-        </div>
-        <div class="surface-card rounded-2xl p-4">
-          <div class="text-xs font-medium" style="color: var(--text-secondary);">Calm Streak</div>
-          <div class="mono-num text-2xl font-semibold mt-1" id="stat-streak" style="color: var(--accent-break);">5 Days</div>
-          <div class="text-[11px] mt-1" style="color: var(--text-secondary);">Consistent daily rhythm</div>
+
+        <div class="w-full bg-[#e6efe8] h-4 rounded-full overflow-hidden">
+          <div id="goal-bar" class="bg-[#2d5a43] h-full w-0 transition-all duration-500"></div>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 mb-5">
-        <div class="surface-card rounded-2xl p-5 md:col-span-5 flex flex-col items-center justify-between text-center">
-          <div class="w-full flex items-center justify-between mb-2">
-            <h3 class="text-sm font-semibold" id="goal-ring-title">Daily Goal &bull; Sun</h3>
-            <span class="mono-num text-[11px] font-medium px-2 py-0.5 rounded-full" id="goal-ring-badge"
-                  style="background-color: var(--accent-soft); color: var(--accent-primary);">
-              63%
-            </span>
-          </div>
-
-          <div class="relative w-40 h-40 my-1 flex items-center justify-center">
-            <svg class="w-full h-full -rotate-90" viewBox="0 0 160 160">
-              <circle cx="80" cy="80" r="64" fill="none" stroke-width="11" class="progress-ring-bg" />
-              <circle id="stats-goal-circle" cx="80" cy="80" r="64" fill="none" stroke="var(--accent-primary)" stroke-width="11"
-                      stroke-dasharray="402.12" stroke-dashoffset="150" class="progress-ring-fill" />
-            </svg>
-            <div class="absolute inset-0 flex flex-col items-center justify-center px-3">
-              <span id="goal-ring-focused" class="mono-num text-2xl font-semibold leading-none" style="color: var(--text-primary);">75m</span>
-              <span id="goal-ring-target" class="mono-num text-[11px] mt-1" style="color: var(--text-secondary);">of 120m goal</span>
-            </div>
-          </div>
-
-          <p id="goal-ring-caption" class="text-[11px] leading-snug mt-1" style="color: var(--text-secondary);">
-            37% of focus timer is left to reach Sunday&rsquo;s goal.
-          </p>
-        </div>
-
-        <div class="surface-card rounded-2xl p-5 md:col-span-7 flex flex-col justify-between">
-          <div class="flex items-center justify-between gap-2 mb-4">
-            <div>
-              <h3 class="text-sm font-semibold">Weekly Focus Rhythm</h3>
-              <p class="text-xs" style="color: var(--text-secondary);">Click any day bar to inspect its goal &amp; sessions</p>
-            </div>
-            <span class="text-xs font-medium px-2.5 py-1 rounded-full shrink-0" style="background-color: var(--accent-soft); color: var(--accent-primary);">
-              Goal: 120m / day
-            </span>
-          </div>
-          <div id="weekly-chart" class="grid grid-cols-7 gap-2 sm:gap-3 items-end h-40 pt-4 px-1"></div>
-        </div>
+      <div class="lg:col-span-6 w-full bg-[#e6efe8] rounded-2xl border border-[#cfe0d5] p-10 flex flex-col justify-center shadow-sm">
+        <span class="text-xs font-semibold uppercase tracking-widest text-[#2d5a43] mb-3">Bhagavad Gita Reflection</span>
+        <blockquote id="gita-quote" class="font-serif-title italic text-2xl text-[#1a3326] leading-relaxed mb-4">
+          "You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions."
+        </blockquote>
+        <p id="gita-verse" class="text-sm font-semibold text-[#4b6658]">— Bhagavad Gita, Chapter 2, Verse 47</p>
       </div>
+    </section>
 
-      <div class="surface-card rounded-2xl overflow-hidden">
-        <div class="px-5 py-3.5 border-b flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border-color);">
-          <div class="flex items-center gap-2">
-            <h3 class="text-sm font-semibold" id="session-log-heading">Verified Session Log &bull; Sun (Today)</h3>
-            <button id="show-all-days-btn" onclick="selectStatsDay(null)"
-                    class="text-[11px] font-medium px-2.5 py-0.5 rounded-full transition-all hover:opacity-85"
-                    style="background-color: var(--accent-soft); color: var(--accent-primary);">
-              Show All Days
-            </button>
-          </div>
-          <button onclick="clearHistory()" class="text-xs font-medium hover:underline" style="color: var(--text-secondary);">
-            Clear Log
-          </button>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="border-b text-[11px] uppercase tracking-wider" style="border-color: var(--border-color); color: var(--text-secondary);">
-                <th class="py-2.5 px-5 font-medium">Focus Intention</th>
-                <th class="py-2.5 px-4 font-medium">Mode</th>
-                <th class="py-2.5 px-4 font-medium">Duration</th>
-                <th class="py-2.5 px-5 font-medium text-right">Status</th>
-              </tr>
-            </thead>
-            <tbody id="session-log-body" class="divide-y text-xs sm:text-sm" style="border-color: var(--border-color);"></tbody>
-          </table>
-        </div>
+    <!-- PAGE 4: AMBIENT SOUNDSCAPES -->
+    <section id="page-sounds" class="page-section hidden w-full flex-1 bg-white rounded-2xl border border-[#d8e6dd] p-8 shadow-sm">
+      <h2 class="font-serif-title text-2xl font-semibold text-[#1a3326] mb-2">Botanical Soundscapes</h2>
+      <p class="text-sm text-[#567062] mb-8">Select an ambient environment to pair with your study session.</p>
+
+      <div class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <button onclick="toggleSound('rain', this)" class="sound-card p-6 rounded-2xl border border-[#cfe0d5] bg-[#f9fbf9] hover:bg-[#e6efe8] text-left transition">
+          <div class="text-3xl mb-3">🌧️</div>
+          <h3 class="font-semibold text-[#1a3326]">Forest Rain</h3>
+          <p class="text-xs text-[#567062] mt-1">Gentle rainfall on leaves</p>
+        </button>
+
+        <button onclick="toggleSound('ocean', this)" class="sound-card p-6 rounded-2xl border border-[#cfe0d5] bg-[#f9fbf9] hover:bg-[#e6efe8] text-left transition">
+          <div class="text-3xl mb-3">🌊</div>
+          <h3 class="font-semibold text-[#1a3326]">Ocean Waves</h3>
+          <p class="text-xs text-[#567062] mt-1">Steady coastal tide</p>
+        </button>
+
+        <button onclick="toggleSound('wind', this)" class="sound-card p-6 rounded-2xl border border-[#cfe0d5] bg-[#f9fbf9] hover:bg-[#e6efe8] text-left transition">
+          <div class="text-3xl mb-3">🍃</div>
+          <h3 class="font-semibold text-[#1a3326]">Bamboo Wind</h3>
+          <p class="text-xs text-[#567062] mt-1">Soft breeze through trees</p>
+        </button>
+
+        <button onclick="toggleSound('creek', this)" class="sound-card p-6 rounded-2xl border border-[#cfe0d5] bg-[#f9fbf9] hover:bg-[#e6efe8] text-left transition">
+          <div class="text-3xl mb-3">💧</div>
+          <h3 class="font-semibold text-[#1a3326]">Mountain Stream</h3>
+          <p class="text-xs text-[#567062] mt-1">Flowing water & birdsong</p>
+        </button>
       </div>
     </section>
 
   </main>
 
-  <!-- MODE-SWITCH CONFIRMATION MODAL -->
-  <div id="mode-switch-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-    <div class="surface-card rounded-3xl p-6 max-w-sm w-full text-center shadow-xl">
-      <div class="w-11 h-11 rounded-2xl mx-auto mb-3 flex items-center justify-center"
-           style="background-color: var(--accent-break-soft); color: var(--accent-break);">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-        </svg>
-      </div>
-      <h3 class="font-serif-soft text-lg font-semibold mb-1.5" id="modal-switch-title">Switch to Stopwatch?</h3>
-      <p class="text-xs leading-relaxed mb-5" id="modal-switch-desc" style="color: var(--text-secondary);">
-        Your current session is still running in the background. Would you like to end this session and switch modes?
-      </p>
-      <div class="flex items-center justify-center gap-2.5">
-        <button onclick="cancelModeSwitch()"
-                class="flex-1 py-2.5 px-4 rounded-2xl text-xs font-medium border transition-all hover:opacity-85"
-                style="border-color: var(--border-color); color: var(--text-primary);">
-          Keep Focusing
-        </button>
-        <button onclick="confirmModeSwitch()"
-                class="flex-1 py-2.5 px-4 rounded-2xl text-xs font-medium text-white transition-all hover:opacity-95"
-                style="background-color: var(--accent-primary);">
-          End &amp; Switch
-        </button>
-      </div>
-    </div>
-  </div>
+  <script>
+    // Navigation Logic
+    function switchPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById('page-' + pageId).classList.remove('hidden');
 
-  <!-- GENTLE TOAST NOTIFICATION -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-3">
-    <div class="px-4 py-2.5 rounded-2xl text-xs font-medium shadow-lg border flex items-center gap-2"
-         style="background-color: var(--bg-card); border-color: var(--border-color); color: var(--text-primary);">
-      <span class="w-2 h-2 rounded-full" style="background-color: var(--accent-primary);"></span>
-      <span id="toast-message">Session logged!</span>
-    </div>
-  </div>
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-[#2d5a43]', 'text-white', 'font-semibold');
+        btn.classList.add('text-[#2d5a43]', 'font-medium');
+      });
+      const activeBtn = document.getElementById('nav-' + pageId);
+      activeBtn.classList.add('bg-[#2d5a43]', 'text-white', 'font-semibold');
+      activeBtn.classList.remove('font-medium');
+    }
 
-  <script src="app.js"></script>
+    // Focus Timer & Metamorphosis Logic
+    let totalSeconds = 25 * 60;
+    let remainingSeconds = totalSeconds;
+    let timerInterval = null;
+    let completedCycles = 0;
+
+    function updateTimerUI() {
+      const mins = Math.floor(remainingSeconds / 60).toString().padStart(2, '0');
+      const secs = (remainingSeconds % 60).toString().padStart(2, '0');
+      document.getElementById('timer-display').textContent = `${mins}:${secs}`;
+
+      const progress = ((totalSeconds - remainingSeconds) / totalSeconds) * 100;
+      document.getElementById('progress-bar').style.width = `${progress}%`;
+
+      const icon = document.getElementById('metamorphosis-icon');
+      const badge = document.getElementById('stage-badge');
+
+      if (progress < 40) {
+        icon.textContent = '🐛';
+        badge.textContent = 'Stage 1: Caterpillar (Building Focus)';
+      } else if (progress < 85) {
+        icon.textContent = '🫛';
+        badge.textContent = 'Stage 2: Chrysalis (Deep Flow)';
+      } else {
+        icon.textContent = '🦋';
+        badge.textContent = 'Stage 3: Butterfly (Cycle Complete)';
+      }
+    }
+
+    function setDuration(minutes) {
+      pauseTimer();
+      totalSeconds = minutes * 60;
+      remainingSeconds = totalSeconds;
+      updateTimerUI();
+    }
+
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          updateTimerUI();
+        } else {
+          pauseTimer();
+          completedCycles++;
+          updateStats();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      remainingSeconds = totalSeconds;
+      updateTimerUI();
+    }
+
+    // Task Planner Logic
+    function addTask() {
+      const input = document.getElementById('task-input');
+      const priority = document.getElementById('task-priority').value;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const li = document.createElement('li');
+      li.className = 'w-full flex items-center justify-between p-4 rounded-xl border border-[#e6efe8] bg-[#f9fbf9]';
+      li.innerHTML = `
+        <div class="flex items-center gap-3">
+          <input type="checkbox" onchange="this.nextElementSibling.classList.toggle('line-through')" class="w-4 h-4 accent-[#2d5a43]" />
+          <span class="text-sm font-medium text-[#1f3329]">${text}</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-xs px-2.5 py-1 rounded-full bg-[#e6efe8] text-[#2d5a43] font-semibold">${priority}</span>
+          <button onclick="this.closest('li').remove()" class="text-xs text-red-600 hover:underline">Remove</button>
+        </div>
+      `;
+      document.getElementById('task-list').appendChild(li);
+      input.value = '';
+    }
+
+    // Stats Logic
+    function updateStats() {
+      const target = 4;
+      const pct = Math.min(100, Math.round((completedCycles / target) * 100));
+      document.getElementById('goal-percentage').textContent = `${pct}%`;
+      document.getElementById('cycles-count').textContent = `(${completedCycles} / ${target} cycles completed)`;
+      document.getElementById('goal-bar').style.width = `${pct}%`;
+    }
+
+    // Soundscape UI Toggle
+    function toggleSound(type, cardEl) {
+      const isActive = cardEl.classList.contains('ring-2');
+      document.querySelectorAll('.sound-card').forEach(c => c.classList.remove('ring-2', 'ring-[#2d5a43]', 'bg-[#e6efe8]'));
+      if (!isActive) {
+        cardEl.classList.add('ring-2', 'ring-[#2d5a43]', 'bg-[#e6efe8]');
+      }
+    }
+  </script>
 </body>
 </html>
