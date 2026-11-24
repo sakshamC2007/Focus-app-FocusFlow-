@@ -1,4 +1,26 @@
 /* ========================================================================= */
+/* PAGE ROUTING VISIBILITY                                                   */
+/* ========================================================================= */
+.page-section {
+  display: none;
+  animation: fadeInPage 0.35s ease forwards;
+}
+
+.page-section.active {
+  display: block;
+}
+
+@keyframes fadeInPage {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ========================================================================= */
 /* FOCUSFLOW BOTANICAL SANCTUARY DESIGN SYSTEM                              */
 /* ========================================================================= */
 
