@@ -90,98 +90,49 @@ let currentSoundType = 'rain';
 // =========================================================================
 // 2. PERSISTENCE & NAVIGATION
 // =========================================================================
+// =========================================================================
+// 2. PERSISTENCE & NAVIGATION
+// =========================================================================
 function loadAppState() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved) {
       const parsed = JSON.parse(saved);
       state.theme = parsed.theme || state.theme;
-      if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
-      if (Array.isArray(parsed.weeklyMinutes)) state.weeklyMinutes = parsed.weeklyMinutes;
-      if (Array.isArray(parsed.sessions)) state.sessions = parsed.sessions;
-      state.activeTaskId = parsed.activeTaskId !== undefined ? parsed.activeTaskId : state.activeTaskId;
+      
+      // Load tasks if saved, otherwise keep the default starter tasks
+      if (Array.isArray(parsed.tasks)) {
+        state.tasks = parsed.tasks;
+      }
+      
+      // Load weekly minutes if saved and valid, otherwise keep pristine 0s
+      if (Array.isArray(parsed.weeklyMinutes) && parsed.weeklyMinutes.length === 7) {
+        state.weeklyMinutes = parsed.weeklyMinutes;
+      } else {
+        state.weeklyMinutes = [
+          { day: 'Mon', mins: 0 },
+          { day: 'Tue', mins: 0 },
+          { day: 'Wed', mins: 0 },
+          { day: 'Thu', mins: 0 },
+          { day: 'Fri', mins: 0 },
+          { day: 'Sat', mins: 0 },
+          { day: 'Sun', mins: 0 }
+        ];
+      }
+
+      // Load sessions if saved, otherwise start completely empty
+      if (Array.isArray(parsed.sessions)) {
+        state.sessions = parsed.sessions;
+      } else {
+        state.sessions = [];
+      }
+
+      state.activeTaskId = parsed.activeTaskId !== undefined ? parsed.activeTaskId : (state.tasks[0]?.id || '');
     }
   } catch (e) {}
 
   document.documentElement.classList.toggle('dark', state.theme === 'dark');
   updateThemeIcons();
-}
-
-function saveAppState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      theme: state.theme,
-      tasks: state.tasks,
-      weeklyMinutes: state.weeklyMinutes,
-      sessions: state.sessions,
-      activeTaskId: state.activeTaskId
-    }));
-  } catch (e) {}
-}
-
-function navigateTo(pageId) {
-  state.currentPage = pageId;
-  document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
-  const target = document.getElementById(`page-${pageId}`);
-  if (target) target.classList.add('active');
-
-  updateHeaderNavButtons(pageId);
-  if (pageId === 'timer') {
-    renderPinnedTaskSelector();
-    updateTimerUI();
-  } else if (pageId === 'tasks') {
-    renderTasks();
-  } else if (pageId === 'stats') {
-    renderStats();
-  }
-}
-
-function updateHeaderNavButtons(pageId) {
-  const btn1 = document.getElementById('ctx-btn-primary');
-  const lbl1 = document.getElementById('ctx-btn-primary-label');
-  const btn2 = document.getElementById('ctx-btn-secondary');
-  const lbl2 = document.getElementById('ctx-btn-secondary-label');
-
-  if (pageId === 'timer') {
-    lbl1.textContent = 'Task Planner';
-    btn1.onclick = () => navigateTo('tasks');
-    lbl2.textContent = 'Focus Stats';
-    btn2.onclick = () => navigateTo('stats');
-  } else if (pageId === 'tasks') {
-    lbl1.textContent = 'Focus Timer';
-    btn1.onclick = () => navigateTo('timer');
-    lbl2.textContent = 'Focus Stats';
-    btn2.onclick = () => navigateTo('stats');
-  } else if (pageId === 'stats') {
-    lbl1.textContent = 'Focus Timer';
-    btn1.onclick = () => navigateTo('timer');
-    lbl2.textContent = 'Task Planner';
-    btn2.onclick = () => navigateTo('tasks');
-  } else {
-    lbl1.textContent = 'Task Planner';
-    btn1.onclick = () => navigateTo('tasks');
-    lbl2.textContent = 'Focus Stats';
-    btn2.onclick = () => navigateTo('stats');
-  }
-}
-
-function toggleTheme() {
-  state.theme = state.theme === 'light' ? 'dark' : 'light';
-  document.documentElement.classList.toggle('dark', state.theme === 'dark');
-  updateThemeIcons();
-  saveAppState();
-}
-
-function updateThemeIcons() {
-  const sun = document.getElementById('theme-sun-icon');
-  const moon = document.getElementById('theme-moon-icon');
-  if (state.theme === 'dark') {
-    sun.classList.remove('hidden');
-    moon.classList.add('hidden');
-  } else {
-    sun.classList.add('hidden');
-    moon.classList.remove('hidden');
-  }
 }
 
 // =========================================================================
