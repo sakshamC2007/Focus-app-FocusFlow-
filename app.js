@@ -44,6 +44,12 @@ const BUTTERFLY_PALETTES = [
 const DAYS_OF_WEEK = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const TODAY_DAY = DAYS_OF_WEEK[new Date().getDay()];
 
+const DEFAULT_STARTER_TASKS = [
+  { id: 't1', title: 'Solve 3 Data Structures & Algorithms Practice Problems', tag: 'Coding', priority: 'High', targetCycles: 3, completedCycles: 0, pinned: true, completed: false },
+  { id: 't2', title: 'Review Core Computer Networks & Linux Concepts', tag: 'Study', priority: 'Medium', targetCycles: 2, completedCycles: 0, pinned: true, completed: false },
+  { id: 't3', title: 'Organize Daily Study Notes & Key Takeaways', tag: 'Reading', priority: 'Low', targetCycles: 1, completedCycles: 0, pinned: false, completed: false }
+];
+
 let state = {
   theme: 'light',
   currentPage: 'welcome',
@@ -59,12 +65,12 @@ let state = {
   customBreakMins: 5,
   breaksTakenInCustom: 0,
   pendingSwitchMode: null,
-  activeTaskId: '',
+  activeTaskId: 't1',
   taskFilter: 'all',
   selectedStatsDay: TODAY_DAY,
   quoteIndex: 2,
   paletteIndex: 0,
-  tasks: [],
+  tasks: [...DEFAULT_STARTER_TASKS],
   weeklyMinutes: [
     { day: 'Mon', mins: 0 },
     { day: 'Tue', mins: 0 },
@@ -93,7 +99,7 @@ function loadAppState() {
       if (Array.isArray(parsed.tasks)) state.tasks = parsed.tasks;
       if (Array.isArray(parsed.weeklyMinutes)) state.weeklyMinutes = parsed.weeklyMinutes;
       if (Array.isArray(parsed.sessions)) state.sessions = parsed.sessions;
-      state.activeTaskId = parsed.activeTaskId || '';
+      state.activeTaskId = parsed.activeTaskId !== undefined ? parsed.activeTaskId : state.activeTaskId;
     }
   } catch (e) {}
 
@@ -789,7 +795,7 @@ function renderTasks() {
   const topContainer = document.getElementById('top-intentions-list');
   topContainer.innerHTML = pinnedTasks.length
     ? pinnedTasks.map(buildTaskCardHTML).join('')
-    : `<div class="subtle-box rounded-2xl p-4 text-center text-xs" style="color: var(--text-secondary);">Add a task above and star up to 3 intentions to keep today's priorities calm and focused.</div>`;
+    : `<div class="subtle-box rounded-2xl p-4 text-center text-xs" style="color: var(--text-secondary);">Star up to 3 tasks below to keep today's priorities calm and focused.</div>`;
 
   const filtered = state.tasks.filter(t => {
     if (state.taskFilter === 'pending') return !t.completed;
@@ -800,7 +806,7 @@ function renderTasks() {
   const listContainer = document.getElementById('tasks-list');
   listContainer.innerHTML = filtered.length
     ? filtered.map(buildTaskCardHTML).join('')
-    : `<div class="subtle-box rounded-2xl p-5 text-center text-xs" style="color: var(--text-secondary);">No tasks yet — add your first gentle goal above!</div>`;
+    : `<div class="subtle-box rounded-2xl p-5 text-center text-xs" style="color: var(--text-secondary);">No tasks in this view yet — add a new goal above!</div>`;
 }
 
 // =========================================================================
