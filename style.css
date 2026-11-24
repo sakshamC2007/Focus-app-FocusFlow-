@@ -1,43 +1,21 @@
 /* ========================================================================= */
-/* PAGE ROUTING VISIBILITY                                                   */
-/* ========================================================================= */
-.page-section {
-  display: none;
-  animation: fadeInPage 0.35s ease forwards;
-}
-
-.page-section.active {
-  display: block;
-}
-
-@keyframes fadeInPage {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-/* ========================================================================= */
 /* FOCUSFLOW BOTANICAL SANCTUARY DESIGN SYSTEM                              */
 /* ========================================================================= */
 
 :root {
-  /* Warm Earthy Botanical Light Mode (Non-AI, Organic Paper & Moss) */
-  --bg-primary: #f7f5f0;        /* Soft warm parchment/cream */
-  --bg-card: #fffefa;           /* Clean warm ivory paper card */
-  --bg-subtle: #efece4;         /* Muted earthy stone tint */
-  --text-primary: #273028;      /* Deep rich charcoal-moss text */
-  --text-secondary: #606c61;    /* Muted olive-gray label text */
-  --border-color: #ded9cc;      /* Natural warm clay/paper border */
+  /* Crisp Editorial Light Mode: Alabaster, Slate Ink & Spruce Teal */
+  --bg-primary: #f4f6f8;        /* Clean cool alabaster canvas */
+  --bg-card: #ffffff;           /* Crisp pure white surface cards */
+  --bg-subtle: #eef2f5;         /* Soft mist tint for inputs & pills */
+  --text-primary: #141c24;      /* Deep slate-ink text (high readability) */
+  --text-secondary: #536170;    /* Balanced cool slate secondary text */
+  --border-color: #dce3ea;      /* Clean hairline border */
   
-  --accent-primary: #3d6350;    /* Deep grounded forest moss */
-  --accent-soft: #e2ebe4;       /* Soft sage tint */
-  --accent-break: #b86b4d;      /* Warm terracotta for rest phases */
-  --accent-break-soft: #faedeb; /* Soft terracotta wash */
-  --branch-color: #4a5c50;      /* Natural wood/stem branch tone */
+  --accent-primary: #0f766e;    /* Rich deep botanical teal */
+  --accent-soft: #e6f4f1;       /* Fresh airy mint-teal wash */
+  --accent-break: #d97706;      /* Warm golden amber for rest phases */
+  --accent-break-soft: #fef3c7; /* Soft warm amber wash */
+  --branch-color: #3b5249;      /* Natural dark wood branch tone */
 }
 
 .dark {
@@ -60,13 +38,37 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: 'Inter', sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ========================================================================= */
+/* PAGE ROUTING VISIBILITY (Prevents all 4 pages from stacking)              */
+/* ========================================================================= */
+.page-section {
+  display: none;
+  animation: fadeInPage 0.3s ease forwards;
+}
+
+.page-section.active {
+  display: block;
+}
+
+@keyframes fadeInPage {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Reusable Surface Card Styles */
 .surface-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
-  box-shadow: 0 4px 20px -2px rgba(39, 48, 40, 0.04);
+  box-shadow: 0 4px 20px -2px rgba(20, 28, 36, 0.05);
 }
 
 .subtle-box {
@@ -125,25 +127,48 @@ body {
   100% { transform: translate(16px, -24px) scale(1.2); opacity: 0; }
 }
 
+@keyframes caterpillarInch {
+  0%, 100% { transform: translateX(0px); }
+  50% { transform: translateX(2px); }
+}
+
+@keyframes chrysalisSway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
 #botanical-branch {
   animation: branchSway 10s ease-in-out infinite;
   transform-origin: 40px 220px;
 }
 
+.caterpillar-body-inch {
+  animation: caterpillarInch 2.4s ease-in-out infinite;
+}
+
+.chrysalis-sway {
+  animation: chrysalisSway 4s ease-in-out infinite;
+  transform-origin: 175px 148px;
+}
+
 .wing-perched-left {
   animation: wingFlapLeft 4.5s ease-in-out infinite;
+  transform-origin: 160px 152px;
 }
 
 .wing-perched-right {
   animation: wingFlapRight 4.5s ease-in-out infinite;
+  transform-origin: 160px 152px;
 }
 
 .wing-flying-left {
   animation: wingFlapLeft 0.32s ease-in-out infinite;
+  transform-origin: 160px 152px;
 }
 
 .wing-flying-right {
   animation: wingFlapRight 0.32s ease-in-out infinite;
+  transform-origin: 160px 152px;
 }
 
 .butterfly-soaring {
@@ -153,4 +178,3 @@ body {
 .pollen-spark {
   animation: floatPollen 3.5s ease-in-out infinite;
 }
-
