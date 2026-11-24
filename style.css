@@ -1,3 +1,18 @@
+/* 1. Smoothly transition SVG gradient colors so they fade instead of snapping */
+stop {
+  transition: stop-color 0.8s ease-in-out !important;
+}
+
+/* 2. Make the butterfly truly lift off and soar upward when the timer ends */
+@keyframes butterflySoarAway {
+  0% { transform: translateY(0px) scale(1) rotate(0deg); }
+  50% { transform: translateY(-30px) scale(1.06) rotate(3deg); }
+  100% { transform: translateY(-55px) scale(0.95) rotate(-2deg); }
+}
+
+.butterfly-soaring {
+  animation: butterflySoarAway 3.8s ease-in-out infinite alternate !important;
+}
 /* ========================================================================= */
 /* FOCUSFLOW BOTANICAL SANCTUARY DESIGN SYSTEM                              */
 /* ========================================================================= */
