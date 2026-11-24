@@ -3,19 +3,19 @@
 /* ========================================================================= */
 
 :root {
-  /* Crisp Editorial Light Mode: Alabaster, Slate Ink & Spruce Teal */
-  --bg-primary: #f4f6f8;        /* Clean cool alabaster canvas */
-  --bg-card: #ffffff;           /* Crisp pure white surface cards */
-  --bg-subtle: #eef2f5;         /* Soft mist tint for inputs & pills */
-  --text-primary: #141c24;      /* Deep slate-ink text (high readability) */
-  --text-secondary: #536170;    /* Balanced cool slate secondary text */
-  --border-color: #dce3ea;      /* Clean hairline border */
+  /* Warm Cozy Study Sanctuary Light Mode */
+  --bg-primary: #fcf9f2;        /* Warm buttery cream canvas */
+  --bg-card: #fffdf9;           /* Soft warm ivory paper cards */
+  --bg-subtle: #f4efe4;         /* Gentle toasted wheat tint for pills/inputs */
+  --text-primary: #332922;      /* Deep rich warm espresso text */
+  --text-secondary: #736357;    /* Warm taupe-gray label text */
+  --border-color: #e6dfd1;      /* Soft natural wheat border */
   
-  --accent-primary: #0f766e;    /* Rich deep botanical teal */
-  --accent-soft: #e6f4f1;       /* Fresh airy mint-teal wash */
-  --accent-break: #d97706;      /* Warm golden amber for rest phases */
-  --accent-break-soft: #fef3c7; /* Soft warm amber wash */
-  --branch-color: #3b5249;      /* Natural dark wood branch tone */
+  --accent-primary: #8c5830;    /* Warm amber-ochre primary accent */
+  --accent-soft: #fbf1e8;       /* Soft toasted peach wash */
+  --accent-break: #4a7c59;      /* Calming forest green for rest phases */
+  --accent-break-soft: #e8f4ed; /* Soft mint rest wash */
+  --branch-color: #5c473a;      /* Warm wooden branch tone */
 }
 
 .dark {
@@ -68,7 +68,7 @@ body {
 .surface-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-color);
-  box-shadow: 0 4px 20px -2px rgba(20, 28, 36, 0.05);
+  box-shadow: 0 4px 20px -2px rgba(51, 41, 34, 0.05);
 }
 
 .subtle-box {
